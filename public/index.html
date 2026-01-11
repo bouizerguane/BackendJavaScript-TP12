@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Mon App - Production</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tableau de Bord Production</h1>
+            <p>Statut du système en temps réel</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>État de l'API</h2>
+                <div id="status-container">
+                    <span class="status-indicator" id="api-indicator"></span>
+                    <span id="status-text">Vérification en cours...</span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Environnement:</label>
+                        <span id="env-text">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Dernière mise à jour:</label>
+                        <span id="time-text">-</span>
+                    </div>
+                </div>
+                <button id="refresh-btn">Rafraîchir</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Admin Panel - Style Simple & Épuré</p>
+        </footer>
+    </div>
+
+    <script>
+        const updateStatus = async () => {
+            try {
+                const response = await fetch('/api/info');
+                const data = await response.json();
+                
+                document.getElementById('api-indicator').style.backgroundColor = '#4CAF50';
+                document.getElementById('status-text').innerText = 'En ligne - ' + data.message;
+                document.getElementById('env-text').innerText = data.environnement;
+                document.getElementById('time-text').innerText = new Date(data.horodatage).toLocaleString();
+            } catch (error) {
+                document.getElementById('api-indicator').style.backgroundColor = '#f44336';
+                document.getElementById('status-text').innerText = 'Hors ligne';
+            }
+        };
+
+        document.getElementById('refresh-btn').addEventListener('click', updateStatus);
+        updateStatus();
+    </script>
+</body>
+</html>
